@@ -55,6 +55,8 @@ Consulte [supabase/README.md](supabase/README.md), puis exécute dans l’ordre 
 - Profil scolaire personnalisable, matières et objectifs personnels (`/espace/progression`).
 - Suivi manuel des séances de révision, temps consacré et recommandations basées sur les résultats par matière.
 - API serveur authentifiée, vérification de propriété des matières, validation des données et limites de longueur.
+- Quotas IA par compte (8 requêtes/minute et 100/jour), en-têtes HTTP de sécurité et validation stricte des réponses générées.
+- CI GitHub : lint, TypeScript, tests unitaires, audit npm et build ; mises à jour Dependabot hebdomadaires.
 
 Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'import PDF, l'extraction de texte, le suivi automatique du temps, les notifications de rappel et les parcours adaptatifs restent à construire.
 
@@ -71,6 +73,7 @@ Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'i
 - Phase 6 : assistant pédagogique et historique ajoutés au code.
 - Phase 7 : fiches, quiz, flashcards, corrections d’exercices et examens blancs ajoutés au code.
 - Phase 8 : profil scolaire, matières, objectifs, séances et recommandations de progression ajoutés au code.
-- À faire : configuration et tests réels, import de documents, sécurité renforcée, tests et déploiement.
+- Phase 9 : quotas IA, validations, en-têtes de sécurité, tests unitaires et pipeline CI ajoutés au code. L'audit externe, les contrôles de production et la finalisation RGPD restent à faire.
+- À faire : configuration réelle, import de documents, audit de sécurité indépendant et déploiement.
 
 Les phases ne sont pas considérées comme validées en production tant que les tests, la configuration externe et les vérifications de sécurité ne sont pas terminés.
