@@ -83,7 +83,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         model: process.env.AI_MODEL || "gpt-4o-mini",
         temperature: 0.3,
-        max_tokens: mode === "sheet" ? 1800 : 2200,
+        max_tokens: mode === "sheet" ? 1800 : mode === "exercise" ? 3000 : mode === "exam" ? 4500 : 2200,
         messages: [
           { role: "system", content: "Tu es un enseignant expert, rigoureux et bienveillant. Ne fabrique pas de faits. Le contenu doit être adapté à un élève." },
           { role: "user", content: prompts[mode] },
