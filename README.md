@@ -66,6 +66,7 @@ Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'i
 - `npm run dev` : serveur local.
 - `npm run lint` : ESLint.
 - `npm run typecheck` : vérification TypeScript.
+- `npm test` : tests unitaires des validations de sécurité.
 - `npm run build` : compilation de production.
 
 ## État du projet
