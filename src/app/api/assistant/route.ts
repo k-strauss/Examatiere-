@@ -85,6 +85,15 @@ export async function POST(request: Request) {
   const history: ChatMessage[] = [...(previousMessages ?? []).reverse(), { role: "user", content: message }]
     .filter((item): item is ChatMessage => (item.role === "user" || item.role === "assistant") && typeof item.content === "string");
 
+  const { data: learningProfile } = await supabase
+    .from("profiles")
+    .select("school_level")
+    .eq("id", user.id)
+    .maybeSingle();
+  const personalizedSystemPrompt = learningProfile?.school_level
+    ? SYSTEM_PROMPT + "\nNiveau scolaire indiqué par l’élève : " + learningProfile.school_level + ". Adapte le vocabulaire, les exemples et la profondeur des explications à ce niveau, sans présumer du pays ou du programme officiel."
+    : SYSTEM_PROMPT;
+
   const endpoint = (process.env.AI_API_URL || "https://api.openai.com/v1/chat/completions").replace(/\/$/, "");
   const model = process.env.AI_MODEL || "gpt-4o-mini";
 
@@ -99,7 +108,7 @@ export async function POST(request: Request) {
         model,
         temperature: 0.4,
         max_tokens: 1_200,
-        messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
+        messages: [{ role: "system", content: personalizedSystemPrompt }, ...history],
       }),
       signal: AbortSignal.timeout(25_000),
       cache: "no-store",
