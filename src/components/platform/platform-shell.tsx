@@ -11,6 +11,7 @@ const navigation = [
   { href: "/espace/assistant", label: "Assistant IA", icon: MessageCircle },
   { href: "/espace/cours", label: "Mes cours", icon: BookOpen },
   { href: "/espace/outils", label: "Outils de révision", icon: Sparkles },
+  { href: "/espace/revisions", label: "Mes révisions", icon: BookOpen },
   { href: "/espace/planning", label: "Planning", icon: CalendarDays },
 ];
 
