@@ -11,11 +11,8 @@ alter table public.ai_usage_events enable row level security;
 revoke all on public.ai_usage_events from anon, authenticated;
 
 -- Un seul appel RPC par requête IA, quotas atomiques par compte : 8/minute et 100/jour.
-create or replace function public.consume_ai_quota(
-  p_user_id uuid,
-  p_minute_limit integer default 8,
-  p_day_limit integer default 100
-)
+drop function if exists public.consume_ai_quota(uuid, integer, integer);
+create or replace function public.consume_ai_quota(p_user_id uuid)
 returns boolean
 language plpgsql
 security definer
@@ -28,10 +25,6 @@ begin
   if auth.uid() is null or auth.uid() <> p_user_id then
     raise exception 'not allowed';
   end if;
-  if p_minute_limit < 1 or p_minute_limit > 30 or p_day_limit < 1 or p_day_limit > 500 then
-    raise exception 'invalid quota';
-  end if;
-
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text, 0));
 
   delete from public.ai_usage_events
@@ -45,7 +38,7 @@ begin
   from public.ai_usage_events
   where user_id = p_user_id and created_at > now() - interval '1 day';
 
-  if minute_count >= p_minute_limit or day_count >= p_day_limit then
+  if minute_count >= 8 or day_count >= 100 then
     return false;
   end if;
 
@@ -54,5 +47,5 @@ begin
 end;
 $$;
 
-revoke all on function public.consume_ai_quota(uuid, integer, integer) from public, anon;
-grant execute on function public.consume_ai_quota(uuid, integer, integer) to authenticated;
+revoke all on function public.consume_ai_quota(uuid) from public, anon;
+grant execute on function public.consume_ai_quota(uuid) to authenticated;
