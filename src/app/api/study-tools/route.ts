@@ -22,6 +22,9 @@ function extractJson(value: string) {
 }
 
 export async function POST(request: Request) {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 32_000) return fail("La requête est trop volumineuse.", 413);
+
   const supabase = await createClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) return fail("Connecte-toi pour utiliser les outils de révision.", 401);
@@ -32,6 +35,7 @@ export async function POST(request: Request) {
   } catch {
     return fail("La requête est invalide.", 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return fail("La requête est invalide.", 400);
 
   if (body.mode === "save-quiz") {
     const title = typeof body.title === "string" ? body.title.trim().slice(0, 200) : "";
@@ -59,6 +63,7 @@ export async function POST(request: Request) {
   const source = typeof body.source === "string" ? body.source.trim().slice(0, MAX_SOURCE) : "";
   const subjectId = typeof body.subjectId === "string" ? body.subjectId : null;
 
+  if (subjectId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(subjectId)) return fail("Identifiant de matière invalide.", 400);
   if (!topic || topic.length > MAX_TOPIC) return fail(`Le sujet doit contenir entre 1 et ${MAX_TOPIC} caractères.`, 400);
   if (subjectId) {
     const { data: subject } = await supabase.from("subjects").select("id").eq("id", subjectId).eq("user_id", user.id).maybeSingle();
