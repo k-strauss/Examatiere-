@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BookOpen, CalendarDays, ChevronLeft, GraduationCap, LayoutDashboard, LogOut, Menu, Settings, Sparkles, X } from "lucide-react";
+import { BookOpen, CalendarDays, ChevronLeft, GraduationCap, LayoutDashboard, LogOut, Menu, MessageCircle, Settings, Sparkles, X } from "lucide-react";
 import { signOutAction } from "@/app/auth/actions";
 
 const navigation = [
   { href: "/espace", label: "Vue d’ensemble", icon: LayoutDashboard },
+  { href: "/espace/assistant", label: "Assistant IA", icon: MessageCircle },
   { href: "/espace/cours", label: "Mes cours", icon: BookOpen },
   { href: "/espace/outils", label: "Outils de révision", icon: Sparkles },
   { href: "/espace/planning", label: "Planning", icon: CalendarDays },
