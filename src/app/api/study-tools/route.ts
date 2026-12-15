@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { checkAiQuota } from "@/lib/security/ai-quota";
+import { isStudyMode, isValidGeneratedFlashcards, isValidGeneratedQuiz, type StudyMode } from "@/lib/security/validation";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-type Mode = "sheet" | "exercise" | "quiz" | "exam" | "flashcards";
 const MAX_TOPIC = 160;
 const MAX_SOURCE = 12_000;
 
@@ -51,8 +52,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ saved: true });
   }
 
-  const mode = body.mode as Mode;
-  if (!["sheet", "exercise", "quiz", "exam", "flashcards"].includes(mode)) return fail("Outil non reconnu.", 400);
+  const mode = body.mode;
+  if (!isStudyMode(mode)) return fail("Outil non reconnu.", 400);
   const topic = typeof body.topic === "string" ? body.topic.trim() : "";
   const level = typeof body.level === "string" ? body.level.trim().slice(0, 80) : "Non précisé";
   const source = typeof body.source === "string" ? body.source.trim().slice(0, MAX_SOURCE) : "";
@@ -66,8 +67,8 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.AI_PROVIDER_API_KEY;
   if (!apiKey) return fail("Le service IA n’est pas configuré. Ajoute AI_PROVIDER_API_KEY dans les variables du serveur.", 503);
-
-  const prompts: Record<Mode, string> = {
+\n  const quota = await checkAiQuota(user.id);\n  if (quota === "limited") return NextResponse.json({ error: "Tu as atteint la limite temporaire de demandes IA. Réessaie dans une minute." }, { status: 429, headers: { "Retry-After": "60" } });\n  if (quota === "unavailable") return fail("La vérification de sécurité est indisponible. Réessaie plus tard.", 503);\n
+  const prompts: Record<StudyMode, string> = {
     sheet: `Crée une fiche de révision claire, structurée et exacte sur le sujet demandé pour le niveau indiqué. Utilise des titres, définitions, points essentiels, exemples et un mini-récapitulatif. Réponds en français en texte Markdown. N'invente pas de programme officiel. Si un cours source est fourni, base-toi dessus et signale les éventuelles limites. Sujet : ${topic}. Niveau : ${level}. Cours fourni : ${source || "Aucun"}`,
     exercise: `Résous et corrige l’exercice fourni en français et au niveau indiqué. Présente ce que l’on cherche, les notions utiles, le raisonnement détaillé étape par étape, la réponse finale et une vérification. Si l’énoncé est absent ou incomplet, demande les informations manquantes au lieu d’inventer. Sujet : ${topic}. Niveau : ${level}. Énoncé / données : ${source || "Aucun énoncé fourni"}`,
     quiz: `Crée exactement 8 questions à choix multiples sur le sujet. Réponds UNIQUEMENT avec un objet JSON valide de la forme {"title":"...","questions":[{"question":"...","options":["...","...","...","..."],"answer":0,"explanation":"..."}]}. answer est l'index de la bonne réponse entre 0 et 3. Chaque question a exactement 4 options et une seule bonne réponse. Niveau : ${level}. Sujet : ${topic}. Cours fourni : ${source || "Aucun"}. N'ajoute aucun texte autour du JSON.`,
@@ -111,27 +112,13 @@ export async function POST(request: Request) {
 
     const parsed = extractJson(generated) as Record<string, unknown>;
     if (mode === "quiz" || mode === "exam") {
-      const questions = parsed.questions;
       const expectedQuestions = mode === "exam" ? 20 : 8;
-      if (!Array.isArray(questions) || questions.length !== expectedQuestions || !questions.every((q) =>
-        q && typeof q === "object" &&
-        typeof (q as Record<string, unknown>).question === "string" &&
-        Array.isArray((q as Record<string, unknown>).options) &&
-        ((q as Record<string, unknown>).options as unknown[]).length === 4 &&
-        Number.isInteger((q as Record<string, unknown>).answer) &&
-        Number((q as Record<string, unknown>).answer) >= 0 &&
-        Number((q as Record<string, unknown>).answer) <= 3 &&
-        typeof (q as Record<string, unknown>).explanation === "string"
-      )) return fail("Le quiz généré est incomplet. Essaie une nouvelle fois.", 502);
-      return NextResponse.json({ title: typeof parsed.title === "string" ? parsed.title : topic, questions, subjectId });
+      if (!isValidGeneratedQuiz(parsed, expectedQuestions)) return fail("Le quiz généré est incomplet. Essaie une nouvelle fois.", 502);
+      return NextResponse.json({ title: typeof parsed.title === "string" ? parsed.title : topic, questions: parsed.questions, subjectId });
     }
 
+    if (!isValidGeneratedFlashcards(parsed)) return fail("Les flashcards générées sont incomplètes. Essaie une nouvelle fois.", 502);
     const cards = parsed.cards;
-    if (!Array.isArray(cards) || cards.length < 5 || cards.length > 15 || !cards.every((card) =>
-      card && typeof card === "object" &&
-      typeof (card as Record<string, unknown>).front === "string" &&
-      typeof (card as Record<string, unknown>).back === "string"
-    )) return fail("Les flashcards générées sont incomplètes. Essaie une nouvelle fois.", 502);
     const title = typeof parsed.title === "string" ? parsed.title : topic;
     const { data: saved, error: saveError } = await supabase.from("revision_sheets").insert({
       user_id: user.id,
