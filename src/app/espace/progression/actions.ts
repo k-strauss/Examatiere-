@@ -20,6 +20,8 @@ export async function updateLearningProfile(formData: FormData) {
   const { supabase, user } = await authenticatedClient();
   const fullName = value(formData, "full_name").slice(0, 100);
   const schoolLevel = value(formData, "school_level").slice(0, 80);
+  const allowedLevels = ["", "Primaire", "6e", "5e", "4e", "3e", "Seconde", "Première", "Terminale", "Études supérieures", "Autre"];
+  if (!allowedLevels.includes(schoolLevel)) redirect("/espace/progression?error=profile");
   const { error } = await supabase.from("profiles").update({
     full_name: fullName,
     school_level: schoolLevel || null,
