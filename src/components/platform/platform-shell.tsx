@@ -37,7 +37,7 @@ export function PlatformShell({ children, userEmail }: { children: React.ReactNo
       <div className="m-4 rounded-2xl bg-slate-950 p-4 text-white">
         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-blue-200"><Sparkles size={18} /></div>
         <p className="mt-3 text-sm font-bold">Ton espace évolue</p>
-        <p className="mt-1 text-xs leading-5 text-slate-400">Les outils seront activés progressivement.</p>
+        <p className="mt-1 text-xs leading-5 text-slate-400">Retrouve tes outils de révision et ton parcours personnalisé.</p>
       </div>
       <div className="border-t border-slate-100 p-3">
         <Link href="/espace/parametres" onClick={() => setMobileOpen(false)} className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition ${pathname === "/espace/parametres" ? "bg-blue-50 text-blue-700" : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"}`}><Settings size={18} /> Paramètres</Link>
