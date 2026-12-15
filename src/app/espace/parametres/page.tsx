@@ -1,14 +1,18 @@
 import Link from "next/link";
 import { ArrowLeft, Bell, LockKeyhole, ShieldCheck, UserRound } from "lucide-react";
+import { createClient } from "@/lib/supabase/server";
 
 const sections = [
-  { icon: UserRound, title: "Informations personnelles", text: "Ton nom, ton adresse e-mail et ton niveau scolaire seront affichés ici après la connexion." },
-  { icon: Bell, title: "Notifications", text: "Les préférences de rappel et de suivi seront configurables lorsque le compte sera activé." },
-  { icon: LockKeyhole, title: "Sécurité du compte", text: "La gestion du mot de passe et des sessions sera disponible après l’intégration de l’authentification." },
+  { icon: UserRound, title: "Informations personnelles", text: "La gestion du nom et du niveau scolaire sera ajoutée avec le profil utilisateur." },
+  { icon: Bell, title: "Notifications", text: "Les préférences de rappel et de suivi seront configurables dans une prochaine version." },
+  { icon: LockKeyhole, title: "Sécurité du compte", text: "La connexion et la déconnexion sont disponibles. La réinitialisation du mot de passe et la gestion des sessions restent à intégrer." },
   { icon: ShieldCheck, title: "Confidentialité", text: "Consulte les informations sur les données et leur utilisation." },
 ];
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
   return (
     <div className="mx-auto max-w-4xl space-y-7">
       <div>
@@ -17,9 +21,9 @@ export default function SettingsPage() {
         <p className="mt-2 text-sm text-slate-500">Les réglages de ton espace personnel.</p>
       </div>
       <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
-        <p className="text-sm font-bold text-blue-900">Compte non connecté</p>
-        <p className="mt-1 text-sm leading-6 text-blue-800/80">La création de compte et la connexion ne sont pas encore reliées à un service d’authentification. Aucun réglage personnel n’est enregistré pour le moment.</p>
-        <Link href="/connexion" className="mt-3 inline-flex text-sm font-bold text-blue-700 underline underline-offset-4">Voir la page de connexion</Link>
+        <p className="text-sm font-bold text-blue-900">Compte connecté</p>
+        <p className="mt-1 break-all text-sm text-blue-800/80">{user?.email}</p>
+        <p className="mt-2 text-xs leading-5 text-blue-800/70">Certains réglages de profil ne sont pas encore disponibles dans l’interface.</p>
       </div>
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
         {sections.map(({ icon: Icon, title, text }, index) => (
@@ -29,6 +33,7 @@ export default function SettingsPage() {
           </section>
         ))}
       </div>
+      <p className="text-xs text-slate-400">Pour le moment, la suppression de compte et l’export des données doivent être traités par une procédure dédiée avant l’ouverture au public.</p>
     </div>
   );
 }
