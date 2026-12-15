@@ -46,7 +46,7 @@ Consulte [supabase/README.md](supabase/README.md), puis exécute une seule fois 
 
 - Assistant pédagogique avec historique personnel : `/espace/assistant`.
 - Générateur de fiches de révision sauvegardées dans Supabase : `/espace/outils`.
-- Quiz interactifs avec correction et enregistrement des résultats.
+- Quiz interactifs de 8 questions avec correction et enregistrement des résultats.\n- Examens blancs de 20 questions à difficulté progressive.\n- Correction guidée d’exercices avec étapes de raisonnement.
 - Générateur de flashcards question/réponse, sauvegardées dans la bibliothèque personnelle.\n- Bibliothèque « Mes révisions » avec consultation des fiches, flashcards et derniers résultats de quiz (`/espace/revisions`).
 - API serveur authentifiée, vérification de propriété des matières, validation des données et limites de longueur.
 
