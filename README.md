@@ -6,21 +6,20 @@ Plateforme éducative gratuite en construction : Next.js 15, React 19, TypeScrip
 
 - Node.js 20 ou version compatible avec Next.js 15
 - npm
-- Un projet Supabase
-- Une clé d'un fournisseur IA compatible avec l'API Chat Completions pour activer l'assistant
+- Un projet Supabase configuré avec la migration initiale
+- Une clé d'un fournisseur IA compatible avec l'API Chat Completions pour activer les générations
 
 ## Installation locale
 
 ```bash
 npm install
-cp .env.example .env.local
-npm run dev
 ```
 
-Sous Windows PowerShell, copie plutôt le fichier avec :
+Sous Windows PowerShell :
 
 ```powershell
 Copy-Item .env.example .env.local
+npm run dev
 ```
 
 Puis ouvre http://localhost:3000.
@@ -29,25 +28,29 @@ Puis ouvre http://localhost:3000.
 
 Renseigne dans `.env.local` :
 
-- `NEXT_PUBLIC_APP_URL` : URL locale ou publique de l'application.
-- `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` : valeurs du projet Supabase.
+- `NEXT_PUBLIC_APP_URL` : URL locale ou publique.
+- `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` : valeurs Supabase.
 - `AI_PROVIDER_API_KEY` : clé privée du fournisseur IA.
-- `AI_API_URL` : endpoint Chat Completions compatible (OpenAI par défaut).
-- `AI_MODEL` : nom exact d'un modèle autorisé par ton fournisseur.
+- `AI_API_URL` : endpoint Chat Completions compatible.
+- `AI_MODEL` : modèle disponible chez le fournisseur.
 
-La clé IA doit rester exclusivement côté serveur. Ne la publie jamais dans une variable `NEXT_PUBLIC_*`, dans Git ou dans le navigateur. Les fournisseurs IA peuvent facturer les requêtes : configure un budget et des limites dans leur tableau de bord.
+La clé IA doit rester exclusivement côté serveur. Les fournisseurs IA peuvent facturer les requêtes : configure un budget et des limites.
 
 ## Base de données
 
-Consulte [supabase/README.md](supabase/README.md), puis exécute une seule fois la migration initiale dans un projet Supabase vierge :
+Consulte [supabase/README.md](supabase/README.md), puis exécute une seule fois la migration initiale sur un projet Supabase vierge :
 
 `supabase/migrations/202612150001_initial_schema.sql`
 
-## Assistant pédagogique (phase 6)
+## Fonctionnalités ajoutées
 
-La route `/espace/assistant` propose une interface de chat, un historique personnel stocké dans Supabase et une API serveur authentifiée. L'API vérifie la session, vérifie la propriété de la conversation, limite la taille du message et conserve les messages dans les tables protégées par RLS.
+- Assistant pédagogique avec historique personnel : `/espace/assistant`.
+- Générateur de fiches de révision sauvegardées dans Supabase : `/espace/outils`.
+- Quiz interactifs avec correction et enregistrement des résultats.
+- Générateur de flashcards question/réponse.
+- API serveur authentifiée, vérification de propriété des matières, validation des données et limites de longueur.
 
-Le code appelle un endpoint compatible Chat Completions. Sans `AI_PROVIDER_API_KEY`, l'interface reste accessible mais les réponses IA ne sont pas activées. La limitation de débit et le suivi des coûts doivent être ajoutés au niveau d'un service partagé/du fournisseur avant une ouverture publique : une limite mémoire locale ne serait pas fiable sur un hébergement serverless.
+Les flashcards sont actuellement générées dans la session du navigateur et ne sont pas encore sauvegardées dans la base. L'import PDF, l'extraction de texte et l'association avancée aux cours restent à construire.
 
 ## Scripts
 
@@ -58,8 +61,9 @@ Le code appelle un endpoint compatible Chat Completions. Sans `AI_PROVIDER_API_K
 
 ## État du projet
 
-- Phases 1 à 5 : fondation, interface publique, pages de compte, espace personnel, authentification et schéma Supabase ajoutés.
-- Phase 6 : assistant pédagogique et historique de conversations ajoutés au code.
-- À faire : configuration réelle Supabase et IA, tests de bout en bout, outils pédagogiques, personnalisation, sécurité renforcée et déploiement.
+- Phases 1 à 5 : fondation, interface publique, pages de compte, espace personnel, authentification et schéma Supabase ajoutés au code.
+- Phase 6 : assistant pédagogique et historique ajoutés au code.
+- Phase 7 : fiches, quiz et flashcards ajoutés au code.
+- À faire : configuration et tests réels, import de documents, personnalisation, sécurité renforcée et déploiement.
 
 Les phases ne sont pas considérées comme validées en production tant que les tests, la configuration externe et les vérifications de sécurité ne sont pas terminés.
