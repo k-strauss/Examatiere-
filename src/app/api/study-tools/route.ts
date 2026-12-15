@@ -129,7 +129,15 @@ export async function POST(request: Request) {
       typeof (card as Record<string, unknown>).front === "string" &&
       typeof (card as Record<string, unknown>).back === "string"
     )) return fail("Les flashcards générées sont incomplètes. Essaie une nouvelle fois.", 502);
-    return NextResponse.json({ title: typeof parsed.title === "string" ? parsed.title : topic, cards });
+    const title = typeof parsed.title === "string" ? parsed.title : topic;
+    const { data: saved, error: saveError } = await supabase.from("revision_sheets").insert({
+      user_id: user.id,
+      subject_id: subjectId,
+      title: ("Flashcards — " + title).slice(0, 200),
+      content: JSON.stringify({ kind: "flashcards", cards }),
+    }).select("id").single();
+    if (saveError || !saved) return fail("Les cartes ont été créées mais n’ont pas pu être sauvegardées.", 500);
+    return NextResponse.json({ title, cards, savedId: saved.id });
   } catch (error) {
     console.error("Study tool generation failed", error instanceof Error ? error.message : "unknown error");
     return fail("Impossible de générer le contenu. Vérifie ta connexion puis réessaie.", 502);
