@@ -31,7 +31,7 @@ Dans GitHub → Settings → Secrets and variables → Actions, crée ces **Repo
 - `VERCEL_ORG_ID`
 - `VERCEL_PROJECT_ID`
 
-Le workflow `.github/workflows/deploy-vercel.yml` déploie automatiquement la branche `main` en production lorsque ces trois secrets existent. Il peut aussi être lancé manuellement depuis Actions. Sans les secrets, le job de déploiement est ignoré ; le pipeline CI de qualité continue séparément.
+Crée aussi la **Repository variable** `VERCEL_DEPLOY_ENABLED` avec la valeur `true` dans Settings → Secrets and variables → Actions → Variables. Le workflow `.github/workflows/deploy-vercel.yml` déploie alors automatiquement la branche `main` en production et peut être lancé manuellement depuis Actions. Tant que cette variable n'est pas activée, le déploiement est ignoré ; le pipeline CI de qualité continue séparément. Vérifie que les trois secrets et les variables Vercel de production sont configurés avant d'activer le déploiement.
 
 ## 4. Préparer Supabase pour le domaine de production
 
