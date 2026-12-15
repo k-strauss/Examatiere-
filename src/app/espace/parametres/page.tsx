@@ -3,7 +3,7 @@ import { ArrowLeft, Bell, LockKeyhole, ShieldCheck, UserRound } from "lucide-rea
 import { createClient } from "@/lib/supabase/server";
 
 const sections = [
-  { icon: UserRound, title: "Informations personnelles", text: "La gestion du nom et du niveau scolaire sera ajoutée avec le profil utilisateur." },
+  { icon: UserRound, title: "Informations personnelles", text: "Modifie ton nom et ton niveau scolaire dans ton espace de progression." },
   { icon: Bell, title: "Notifications", text: "Les préférences de rappel et de suivi seront configurables dans une prochaine version." },
   { icon: LockKeyhole, title: "Sécurité du compte", text: "La connexion et la déconnexion sont disponibles. La réinitialisation du mot de passe et la gestion des sessions restent à intégrer." },
   { icon: ShieldCheck, title: "Confidentialité", text: "Consulte les informations sur les données et leur utilisation." },
@@ -23,7 +23,7 @@ export default async function SettingsPage() {
       <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
         <p className="text-sm font-bold text-blue-900">Compte connecté</p>
         <p className="mt-1 break-all text-sm text-blue-800/80">{user?.email}</p>
-        <p className="mt-2 text-xs leading-5 text-blue-800/70">Certains réglages de profil ne sont pas encore disponibles dans l’interface.</p>
+        <Link href="/espace/progression" className="mt-2 inline-flex text-xs font-bold text-blue-800 underline">Modifier mon profil scolaire</Link>
       </div>
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
         {sections.map(({ icon: Icon, title, text }, index) => (
