@@ -63,7 +63,7 @@ Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'i
 
 ## Déploiement
 
-Consulte [DEPLOYMENT.md](DEPLOYMENT.md) pour connecter Vercel, configurer les secrets GitHub, les variables de production et Supabase. Le workflow de déploiement reste désactivé tant que la variable GitHub Actions `VERCEL_DEPLOY_ENABLED` n'est pas définie à `true`.
+Consulte [DEPLOYMENT.md](DEPLOYMENT.md) pour connecter Vercel, configurer les secrets GitHub, les variables de production et Supabase. Après déploiement, le contrôle de santé est disponible sur `/api/health`. Le workflow de déploiement reste désactivé tant que la variable GitHub Actions `VERCEL_DEPLOY_ENABLED` n'est pas définie à `true`.
 
 ## Scripts
 
