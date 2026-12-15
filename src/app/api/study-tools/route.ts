@@ -67,7 +67,11 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.AI_PROVIDER_API_KEY;
   if (!apiKey) return fail("Le service IA n’est pas configuré. Ajoute AI_PROVIDER_API_KEY dans les variables du serveur.", 503);
-\n  const quota = await checkAiQuota(user.id);\n  if (quota === "limited") return NextResponse.json({ error: "Tu as atteint la limite temporaire de demandes IA. Réessaie dans une minute." }, { status: 429, headers: { "Retry-After": "60" } });\n  if (quota === "unavailable") return fail("La vérification de sécurité est indisponible. Réessaie plus tard.", 503);\n
+
+  const quota = await checkAiQuota(user.id);
+  if (quota === "limited") return NextResponse.json({ error: "Tu as atteint la limite temporaire de demandes IA. Réessaie dans une minute." }, { status: 429, headers: { "Retry-After": "60" } });
+  if (quota === "unavailable") return fail("La vérification de sécurité est indisponible. Réessaie plus tard.", 503);
+
   const prompts: Record<StudyMode, string> = {
     sheet: `Crée une fiche de révision claire, structurée et exacte sur le sujet demandé pour le niveau indiqué. Utilise des titres, définitions, points essentiels, exemples et un mini-récapitulatif. Réponds en français en texte Markdown. N'invente pas de programme officiel. Si un cours source est fourni, base-toi dessus et signale les éventuelles limites. Sujet : ${topic}. Niveau : ${level}. Cours fourni : ${source || "Aucun"}`,
     exercise: `Résous et corrige l’exercice fourni en français et au niveau indiqué. Présente ce que l’on cherche, les notions utiles, le raisonnement détaillé étape par étape, la réponse finale et une vérification. Si l’énoncé est absent ou incomplet, demande les informations manquantes au lieu d’inventer. Sujet : ${topic}. Niveau : ${level}. Énoncé / données : ${source || "Aucun énoncé fourni"}`,
