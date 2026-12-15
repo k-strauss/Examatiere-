@@ -42,6 +42,7 @@ Consulte [supabase/README.md](supabase/README.md), puis exécute dans l’ordre 
 
 1. `supabase/migrations/202612150001_initial_schema.sql`
 2. `supabase/migrations/202612150002_personalization_progress.sql`
+3. `supabase/migrations/202612150003_security_ai_quotas.sql`
 
 ## Fonctionnalités ajoutées
 
