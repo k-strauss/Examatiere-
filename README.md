@@ -61,7 +61,11 @@ Consulte [supabase/README.md](supabase/README.md), puis exécute dans l’ordre 
 
 Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'import PDF, l'extraction de texte, le suivi automatique du temps, les notifications de rappel et les parcours adaptatifs restent à construire.
 
-## Déploiement\n\nConsulte [DEPLOYMENT.md](DEPLOYMENT.md) pour connecter Vercel, configurer les secrets GitHub, les variables de production et Supabase. Le workflow de déploiement reste désactivé tant que la variable GitHub Actions `VERCEL_DEPLOY_ENABLED` n'est pas définie à `true`.\n\n## Scripts
+## Déploiement
+
+Consulte [DEPLOYMENT.md](DEPLOYMENT.md) pour connecter Vercel, configurer les secrets GitHub, les variables de production et Supabase. Le workflow de déploiement reste désactivé tant que la variable GitHub Actions `VERCEL_DEPLOY_ENABLED` n'est pas définie à `true`.
+
+## Scripts
 
 - `npm run dev` : serveur local.
 - `npm run lint` : ESLint.
