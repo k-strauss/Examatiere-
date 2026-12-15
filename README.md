@@ -46,11 +46,16 @@ Consulte [supabase/README.md](supabase/README.md), puis exécute une seule fois 
 
 - Assistant pédagogique avec historique personnel : `/espace/assistant`.
 - Générateur de fiches de révision sauvegardées dans Supabase : `/espace/outils`.
-- Quiz interactifs de 8 questions avec correction et enregistrement des résultats.\n- Examens blancs de 20 questions à difficulté progressive.\n- Correction guidée d’exercices avec étapes de raisonnement.
-- Générateur de flashcards question/réponse, sauvegardées dans la bibliothèque personnelle.\n- Bibliothèque « Mes révisions » avec consultation des fiches, flashcards et derniers résultats de quiz (`/espace/revisions`).
+- Quiz interactifs de 8 questions avec correction et enregistrement des résultats.
+- Examens blancs de 20 questions à difficulté progressive.
+- Correction guidée d’exercices avec étapes de raisonnement.
+- Générateur de flashcards question/réponse, sauvegardées dans la bibliothèque personnelle.
+- Bibliothèque « Mes révisions » avec consultation des fiches, flashcards et derniers résultats de quiz (`/espace/revisions`).
+- Profil scolaire personnalisable, matières et objectifs personnels (`/espace/progression`).
+- Suivi manuel des séances de révision, temps consacré et recommandations basées sur les résultats par matière.
 - API serveur authentifiée, vérification de propriété des matières, validation des données et limites de longueur.
 
-Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'import PDF, l'extraction de texte, les examens blancs complets et l'association avancée aux cours restent à construire.
+Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'import PDF, l'extraction de texte, le suivi automatique du temps, les notifications de rappel et les parcours adaptatifs restent à construire.
 
 ## Scripts
 
@@ -63,7 +68,8 @@ Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'i
 
 - Phases 1 à 5 : fondation, interface publique, pages de compte, espace personnel, authentification et schéma Supabase ajoutés au code.
 - Phase 6 : assistant pédagogique et historique ajoutés au code.
-- Phase 7 : fiches, quiz et flashcards ajoutés au code.
-- À faire : configuration et tests réels, import de documents, personnalisation, sécurité renforcée et déploiement.
+- Phase 7 : fiches, quiz, flashcards, corrections d’exercices et examens blancs ajoutés au code.
+- Phase 8 : profil scolaire, matières, objectifs, séances et recommandations de progression ajoutés au code.
+- À faire : configuration et tests réels, import de documents, sécurité renforcée, tests et déploiement.
 
 Les phases ne sont pas considérées comme validées en production tant que les tests, la configuration externe et les vérifications de sécurité ne sont pas terminés.
