@@ -20,11 +20,10 @@ export async function updateLearningProfile(formData: FormData) {
   const { supabase, user } = await authenticatedClient();
   const fullName = value(formData, "full_name").slice(0, 100);
   const schoolLevel = value(formData, "school_level").slice(0, 80);
-  const { error } = await supabase.from("profiles").upsert({
-    id: user.id,
+  const { error } = await supabase.from("profiles").update({
     full_name: fullName,
     school_level: schoolLevel || null,
-  });
+  }).eq("id", user.id);
   if (error) redirect("/espace/progression?error=profile");
   revalidatePath("/espace/progression");
   revalidatePath("/espace/parametres");
