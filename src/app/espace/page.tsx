@@ -17,6 +17,7 @@ const shortcuts = [
   { href: "/espace/outils", title: "Créer une fiche de révision", description: "Structure les notions importantes d’un cours.", icon: FileText, tone: "bg-violet-50 text-violet-700" },
   { href: "/espace/outils", title: "M’entraîner avec un quiz", description: "Vérifie ce que tu as compris.", icon: Target, tone: "bg-emerald-50 text-emerald-700" },
   { href: "/espace/cours", title: "Retrouver mes cours", description: "Centralise tes matières et tes ressources.", icon: BookOpen, tone: "bg-amber-50 text-amber-700" },
+  { href: "/espace/progression", title: "Suivre ma progression", description: "Personnalise ton profil et tes objectifs.", icon: GraduationCap, tone: "bg-indigo-50 text-indigo-700" },
 ];
 
 export default function DashboardPage() {
