@@ -51,9 +51,12 @@ export default function HomePage() {
           <Link className="transition hover:text-brand-600" href="#fonctionnalites">Fonctionnalités</Link>
           <Link className="transition hover:text-brand-600" href="#methode">Notre approche</Link>
         </nav>
-        <Link href="#fonctionnalites" className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">
-          Explorer <ArrowRight size={16} />
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link href="/connexion" className="hidden rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-brand-700 sm:inline-flex">Connexion</Link>
+          <Link href="/inscription" className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">
+            Créer un compte <ArrowRight size={16} />
+          </Link>
+        </div>
       </header>
 
       <section className="relative isolate">
@@ -169,7 +172,11 @@ export default function HomePage() {
       <footer className="bg-white px-5 py-8 sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
           <Link href="/" className="text-lg font-extrabold tracking-tight">examatiere<span className="text-brand-600">.</span></Link>
-          <p className="text-xs text-slate-400">© {new Date().getFullYear()} Examatiere. En construction avec ambition.</p>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
+            <Link href="/conditions-utilisation" className="transition hover:text-brand-700">Conditions d’utilisation</Link>
+            <Link href="/confidentialite" className="transition hover:text-brand-700">Confidentialité</Link>
+            <span>© {new Date().getFullYear()} Examatiere.</span>
+          </div>
         </div>
       </footer>
     </main>
