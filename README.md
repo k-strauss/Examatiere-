@@ -50,7 +50,7 @@ Consulte [supabase/README.md](supabase/README.md), puis exécute une seule fois 
 - Générateur de flashcards question/réponse, sauvegardées dans la bibliothèque personnelle.\n- Bibliothèque « Mes révisions » avec consultation des fiches, flashcards et derniers résultats de quiz (`/espace/revisions`).
 - API serveur authentifiée, vérification de propriété des matières, validation des données et limites de longueur.
 
-Les flashcards sont actuellement générées dans la session du navigateur et ne sont pas encore sauvegardées dans la base. L'import PDF, l'extraction de texte et l'association avancée aux cours restent à construire.
+Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'import PDF, l'extraction de texte, les examens blancs complets et l'association avancée aux cours restent à construire.
 
 ## Scripts
 
