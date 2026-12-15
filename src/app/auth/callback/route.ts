@@ -5,7 +5,7 @@ export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
   const next = request.nextUrl.searchParams.get("next");
   let destination = new URL("/espace", request.url);
-  if (next?.startsWith("/") && !next.startsWith("//") && !next.includes("\\\\") && !/[\\r\\n]/.test(next)) {
+  if (next?.startsWith("/") && !next.startsWith("//") && !next.includes(String.fromCharCode(92)) && !next.includes(String.fromCharCode(13)) && !next.includes(String.fromCharCode(10))) {
     const candidate = new URL(next, request.url);
     if (candidate.origin === request.nextUrl.origin) destination = candidate;
   }
