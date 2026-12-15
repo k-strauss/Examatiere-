@@ -23,6 +23,9 @@ function jsonError(message: string, status: number) {
 }
 
 export async function POST(request: Request) {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 20_000) return jsonError("La requête est trop volumineuse.", 413);
+
   const supabase = await createClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) return jsonError("Connecte-toi pour utiliser l’assistant.", 401);
@@ -33,9 +36,11 @@ export async function POST(request: Request) {
   } catch {
     return jsonError("La requête est invalide.", 400);
   }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return jsonError("La requête est invalide.", 400);
 
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
   const conversationId = typeof payload.conversationId === "string" ? payload.conversationId : null;
+  if (conversationId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(conversationId)) return jsonError("Identifiant de conversation invalide.", 400);
   if (!message || message.length > MAX_MESSAGE_LENGTH) {
     return jsonError(`Ton message doit contenir entre 1 et ${MAX_MESSAGE_LENGTH} caractères.`, 400);
   }
@@ -95,8 +100,10 @@ export async function POST(request: Request) {
     .select("school_level")
     .eq("id", user.id)
     .maybeSingle();
-  const personalizedSystemPrompt = learningProfile?.school_level
-    ? SYSTEM_PROMPT + "\nNiveau scolaire indiqué par l’élève : " + learningProfile.school_level + ". Adapte le vocabulaire, les exemples et la profondeur des explications à ce niveau, sans présumer du pays ou du programme officiel."
+  const allowedLevels = ["Primaire", "6e", "5e", "4e", "3e", "Seconde", "Première", "Terminale", "Études supérieures", "Autre"];
+  const safeSchoolLevel = allowedLevels.includes(learningProfile?.school_level ?? "") ? learningProfile?.school_level : null;
+  const personalizedSystemPrompt = safeSchoolLevel
+    ? SYSTEM_PROMPT + "\nNiveau scolaire indiqué par l’élève : " + safeSchoolLevel + ". Adapte le vocabulaire, les exemples et la profondeur des explications à ce niveau, sans présumer du pays ou du programme officiel."
     : SYSTEM_PROMPT;
 
   const endpoint = (process.env.AI_API_URL || "https://api.openai.com/v1/chat/completions").replace(/\/$/, "");
