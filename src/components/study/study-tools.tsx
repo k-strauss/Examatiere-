@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { BookOpen, CheckCircle2, ChevronLeft, ChevronRight, ClipboardList, FileText, Layers3, LoaderCircle, RotateCcw, Sparkles, Target } from "lucide-react";
 
-type Tool = "sheet" | "quiz" | "flashcards";
+type Tool = "sheet" | "exercise" | "quiz" | "exam" | "flashcards";
 type Question = { question: string; options: string[]; answer: number; explanation: string };
 type Card = { front: string; back: string };
 type QuizData = { title: string; questions: Question[]; subjectId: string | null };
@@ -12,7 +12,9 @@ type FlashcardData = { title: string; cards: Card[] };
 
 const tools: { id: Tool; title: string; description: string; icon: typeof FileText }[] = [
   { id: "sheet", title: "Fiche de révision", description: "Transforme un sujet ou un cours en fiche structurée.", icon: FileText },
+  { id: "exercise", title: "Corriger un exercice", description: "Obtiens une correction expliquée étape par étape.", icon: BookOpen },
   { id: "quiz", title: "Quiz interactif", description: "Teste tes connaissances avec 8 questions corrigées.", icon: Target },
+  { id: "exam", title: "Examen blanc", description: "Entraîne-toi sur 20 questions à difficulté progressive.", icon: ClipboardList },
   { id: "flashcards", title: "Flashcards", description: "Mémorise les notions avec des cartes question-réponse.", icon: Layers3 },
 ];
 
@@ -51,8 +53,8 @@ export function StudyTools() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "La génération a échoué.");
-      if (tool === "sheet") setSheet({ title: result.title, content: result.content });
-      if (tool === "quiz") setQuiz(result as QuizData);
+      if (tool === "sheet" || tool === "exercise") setSheet({ title: result.title, content: result.content });
+      if (tool === "quiz" || tool === "exam") setQuiz(result as QuizData);
       if (tool === "flashcards") { setFlashcards(result as FlashcardData); setCardIndex(0); setShowBack(false); }
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Une erreur est survenue.");
@@ -109,7 +111,7 @@ export function StudyTools() {
           <div><h2 className="text-lg font-extrabold text-slate-900">Préparer mon support</h2><p className="mt-1 text-xs leading-5 text-slate-500">Précise le sujet pour obtenir un contenu plus pertinent.</p></div>
           <div><label htmlFor="study-topic" className="mb-1.5 block text-xs font-bold text-slate-700">Sujet à travailler</label><input id="study-topic" required maxLength={160} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Ex. : Les fractions, la photosynthèse…" className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /></div>
           <div><label htmlFor="study-level" className="mb-1.5 block text-xs font-bold text-slate-700">Mon niveau (facultatif)</label><input id="study-level" maxLength={80} value={level} onChange={(e) => setLevel(e.target.value)} placeholder="Ex. : 3e, Terminale, Première année…" className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /></div>
-          <div><label htmlFor="study-source" className="mb-1.5 block text-xs font-bold text-slate-700">Mon cours ou mes notes (facultatif)</label><textarea id="study-source" rows={5} maxLength={12000} value={source} onChange={(e) => setSource(e.target.value)} placeholder="Colle ici tes notes pour personnaliser le support…" className="w-full resize-y rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /><p className="mt-1 text-right text-[10px] text-slate-400">{source.length}/12000 caractères</p></div>
+          <div><label htmlFor="study-source" className="mb-1.5 block text-xs font-bold text-slate-700">Mon cours ou mes notes (facultatif)</label><textarea id="study-source" rows={5} maxLength={12000} value={source} onChange={(e) => setSource(e.target.value)} placeholder={tool === "exercise" ? "Colle ici l’énoncé complet de ton exercice…" : "Colle ici tes notes pour personnaliser le support…"} className="w-full resize-y rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /><p className="mt-1 text-right text-[10px] text-slate-400">{source.length}/12000 caractères</p></div>
           <button type="submit" disabled={!topic.trim() || loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300">{loading ? <><LoaderCircle size={17} className="animate-spin" /> Création en cours…</> : <><Sparkles size={17} /> Générer avec l’IA</>}</button>
           <p className="text-[10px] leading-5 text-slate-400">Le contenu généré peut contenir des erreurs. Vérifie les notions importantes avec ton cours.</p>
         </form>
@@ -121,7 +123,7 @@ export function StudyTools() {
 
           {sheet && <article><div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700"><CheckCircle2 size={16} /> Fiche sauvegardée</div><h2 className="mt-3 text-2xl font-black text-slate-900">{sheet.title}</h2><div className="mt-5 whitespace-pre-wrap text-sm leading-7 text-slate-700">{sheet.content}</div></article>}
 
-          {quiz && <div className="space-y-5"><div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-700">Quiz interactif</p><h2 className="mt-1 text-xl font-black text-slate-900">{quiz.title}</h2></div><span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">{quiz.questions.length} questions</span></div>
+          {quiz && <div className="space-y-5"><div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-700">{tool === "exam" ? "Examen blanc" : "Quiz interactif"}</p><h2 className="mt-1 text-xl font-black text-slate-900">{quiz.title}</h2></div><span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">{quiz.questions.length} questions</span></div>
             {quiz.questions.map((question, index) => <fieldset key={index} className="rounded-xl border border-slate-200 p-4"><legend className="px-1 text-sm font-bold text-slate-800">{index + 1}. {question.question}</legend><div className="mt-2 space-y-2">{question.options.map((option, optionIndex) => <label key={optionIndex} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm transition ${submitted && optionIndex === question.answer ? "border-emerald-300 bg-emerald-50" : submitted && answers[index] === optionIndex ? "border-red-300 bg-red-50" : answers[index] === optionIndex ? "border-blue-300 bg-blue-50" : "border-slate-100 hover:bg-slate-50"}`}><input type="radio" name={`question-${index}`} disabled={submitted} checked={answers[index] === optionIndex} onChange={() => setAnswers((current) => { const next = [...current]; next[index] = optionIndex; return next; })} className="mt-0.5 accent-blue-600" /><span>{option}</span></label>)}</div>{submitted && <p className="mt-3 text-xs leading-5 text-slate-600"><strong>Explication :</strong> {question.explanation}</p>}</fieldset>)}
             {!submitted ? <button type="button" disabled={quiz.questions.some((_, index) => answers[index] === undefined)} onClick={finishQuiz} className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white hover:bg-blue-700 disabled:bg-slate-300">Valider mes réponses</button> : <div className="rounded-xl bg-blue-50 p-5 text-center"><p className="text-xs font-bold uppercase tracking-wider text-blue-700">Ton résultat</p><p className="mt-1 text-3xl font-black text-slate-900">{correctCount}/{quiz.questions.length}</p><p className="mt-1 text-sm text-slate-600">{Math.round(correctCount / quiz.questions.length * 100)} % de bonnes réponses</p><p className="mt-2 text-xs text-slate-500">{savedResult ? "Résultat enregistré dans ton compte." : "Correction affichée. L’enregistrement du résultat n’a pas été confirmé."}</p><button type="button" onClick={() => { setQuiz(null); setSubmitted(false); setAnswers([]); }} className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-blue-700"><RotateCcw size={14} /> Créer un autre quiz</button></div>}</div>}
 
