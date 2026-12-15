@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowUp, Bot, LoaderCircle, MessageCircle, Plus, Sparkles, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowUp, Bot, LoaderCircle, Plus, Sparkles, UserRound } from "lucide-react";
 
 type Message = { id: string; role: "user" | "assistant"; content: string };
 type Conversation = { id: string; title: string; updated_at: string };
