@@ -38,9 +38,10 @@ La clé IA doit rester exclusivement côté serveur. Les fournisseurs IA peuvent
 
 ## Base de données
 
-Consulte [supabase/README.md](supabase/README.md), puis exécute une seule fois la migration initiale sur un projet Supabase vierge :
+Consulte [supabase/README.md](supabase/README.md), puis exécute dans l’ordre les deux migrations sur ton projet Supabase :
 
-`supabase/migrations/202612150001_initial_schema.sql`
+1. `supabase/migrations/202612150001_initial_schema.sql`
+2. `supabase/migrations/202612150002_personalization_progress.sql`
 
 ## Fonctionnalités ajoutées
 
