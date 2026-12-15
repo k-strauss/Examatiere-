@@ -92,7 +92,7 @@ export default function DashboardPage() {
       <section className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <GraduationCap className="mt-0.5 shrink-0 text-blue-700" size={22} />
-          <div><h2 className="text-sm font-extrabold text-slate-900">Un espace encore en construction</h2><p className="mt-1 text-sm leading-6 text-slate-600">Cette première version prépare l’interface. Les données, la connexion et les outils interactifs seront activés après la mise en place de la base de données et de l’authentification sécurisée.</p></div>
+          <div><h2 className="text-sm font-extrabold text-slate-900">Un espace encore en construction</h2><p className="mt-1 text-sm leading-6 text-slate-600">L’authentification et la base de données sont maintenant intégrées au code. Elles seront opérationnelles après la configuration de ton projet Supabase. Les outils pédagogiques et le suivi des résultats restent à développer.</p></div>
         </div>
       </section>
     </div>
