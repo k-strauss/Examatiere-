@@ -9,6 +9,9 @@ export const metadata: Metadata = {
 
 export default async function StudyToolsPage() {
   const supabase = await createClient();
-  const { data: subjects } = await supabase.from("subjects").select("id, name").order("name");
-  return <StudyTools subjects={subjects ?? []} />;
+  const [{ data: subjects }, { data: profile }] = await Promise.all([
+    supabase.from("subjects").select("id, name").order("name"),
+    supabase.from("profiles").select("school_level").maybeSingle(),
+  ]);
+  return <StudyTools subjects={subjects ?? []} initialLevel={profile?.school_level ?? ""} />;
 }
