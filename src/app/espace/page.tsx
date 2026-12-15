@@ -7,14 +7,16 @@ import {
   Clock3,
   FileText,
   GraduationCap,
+  MessageCircle,
   Sparkles,
   Target,
 } from "lucide-react";
 
 const shortcuts = [
-  { href: "/espace/outils", title: "Créer une fiche de révision", description: "Structure les notions importantes d’un cours.", icon: FileText, tone: "bg-blue-50 text-blue-700" },
-  { href: "/espace/outils", title: "M’entraîner avec un quiz", description: "Vérifie ce que tu as compris.", icon: Target, tone: "bg-violet-50 text-violet-700" },
-  { href: "/espace/cours", title: "Retrouver mes cours", description: "Centralise tes matières et tes ressources.", icon: BookOpen, tone: "bg-emerald-50 text-emerald-700" },
+  { href: "/espace/assistant", title: "Discuter avec l’assistant IA", description: "Pose tes questions et obtiens des explications étape par étape.", icon: MessageCircle, tone: "bg-blue-50 text-blue-700" },
+  { href: "/espace/outils", title: "Créer une fiche de révision", description: "Structure les notions importantes d’un cours.", icon: FileText, tone: "bg-violet-50 text-violet-700" },
+  { href: "/espace/outils", title: "M’entraîner avec un quiz", description: "Vérifie ce que tu as compris.", icon: Target, tone: "bg-emerald-50 text-emerald-700" },
+  { href: "/espace/cours", title: "Retrouver mes cours", description: "Centralise tes matières et tes ressources.", icon: BookOpen, tone: "bg-amber-50 text-amber-700" },
 ];
 
 export default function DashboardPage() {
@@ -31,8 +33,8 @@ export default function DashboardPage() {
               Organise tes cours, prépare tes révisions et avance à ton rythme. Tes outils sont regroupés ici.
             </p>
           </div>
-          <Link href="/espace/outils" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-50">
-            Découvrir les outils <ArrowRight size={17} />
+          <Link href="/espace/assistant" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-50">
+            Ouvrir l’assistant <ArrowRight size={17} />
           </Link>
         </div>
       </section>
@@ -92,7 +94,7 @@ export default function DashboardPage() {
       <section className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <GraduationCap className="mt-0.5 shrink-0 text-blue-700" size={22} />
-          <div><h2 className="text-sm font-extrabold text-slate-900">Un espace encore en construction</h2><p className="mt-1 text-sm leading-6 text-slate-600">L’authentification et la base de données sont maintenant intégrées au code. Elles seront opérationnelles après la configuration de ton projet Supabase. Les outils pédagogiques et le suivi des résultats restent à développer.</p></div>
+          <div><h2 className="text-sm font-extrabold text-slate-900">Assistant pédagogique disponible après configuration</h2><p className="mt-1 text-sm leading-6 text-slate-600">L’interface de discussion et l’enregistrement de l’historique sont intégrés. Pour recevoir des réponses, configure aussi un fournisseur IA avec une clé privée côté serveur. Les outils de révision et le suivi des résultats restent à développer.</p></div>
         </div>
       </section>
     </div>
