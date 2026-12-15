@@ -21,7 +21,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Sea
     supabase.from("profiles").select("full_name, school_level").eq("id", user!.id).maybeSingle(),
     supabase.from("subjects").select("id, name").order("name"),
     supabase.from("study_goals").select("id, title, target_date, completed, created_at").order("created_at", { ascending: false }).limit(50),
-    supabase.from("quiz_results").select("id, quiz_title, score, total_questions, completed_at").order("completed_at", { ascending: false }).limit(100),
+    supabase.from("quiz_results").select("id, quiz_title, score, total_questions, completed_at, subject_id").order("completed_at", { ascending: false }).limit(100),
     supabase.from("study_sessions").select("id, duration_minutes, note, studied_at, subject_id").order("studied_at", { ascending: false }).limit(100),
   ]);
 
