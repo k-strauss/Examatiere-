@@ -62,6 +62,8 @@ export async function POST(request: Request) {
     activeConversationId = conversation.id;
   }
 
+  if (!activeConversationId) return jsonError("Impossible de préparer la conversation.", 500);
+
   const { data: previousMessages, error: historyError } = await supabase
     .from("messages")
     .select("role, content")
