@@ -94,7 +94,7 @@ export default function DashboardPage() {
       <section className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <GraduationCap className="mt-0.5 shrink-0 text-blue-700" size={22} />
-          <div><h2 className="text-sm font-extrabold text-slate-900">Assistant pédagogique disponible après configuration</h2><p className="mt-1 text-sm leading-6 text-slate-600">L’interface de discussion et l’enregistrement de l’historique sont intégrés. Pour recevoir des réponses, configure aussi un fournisseur IA avec une clé privée côté serveur. Les outils de révision et le suivi des résultats restent à développer.</p></div>
+          <div><h2 className="text-sm font-extrabold text-slate-900">Tes outils de révision sont prêts à être configurés</h2><p className="mt-1 text-sm leading-6 text-slate-600">Tu peux retrouver l’assistant pédagogique, générer des fiches de révision sauvegardées, créer des quiz corrigés et préparer des flashcards. Les réponses et générations IA nécessitent une clé fournisseur configurée côté serveur.</p></div>
         </div>
       </section>
     </div>
