@@ -61,7 +61,7 @@ Consulte [supabase/README.md](supabase/README.md), puis exécute dans l’ordre 
 
 Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'import PDF, l'extraction de texte, le suivi automatique du temps, les notifications de rappel et les parcours adaptatifs restent à construire.
 
-## Scripts
+## Déploiement\n\nConsulte [DEPLOYMENT.md](DEPLOYMENT.md) pour connecter Vercel, configurer les secrets GitHub, les variables de production et Supabase. Le workflow de déploiement reste désactivé tant que la variable GitHub Actions `VERCEL_DEPLOY_ENABLED` n'est pas définie à `true`.\n\n## Scripts
 
 - `npm run dev` : serveur local.
 - `npm run lint` : ESLint.
@@ -76,6 +76,7 @@ Les fiches et flashcards sont sauvegardées dans la table `revision_sheets`. L'i
 - Phase 7 : fiches, quiz, flashcards, corrections d’exercices et examens blancs ajoutés au code.
 - Phase 8 : profil scolaire, matières, objectifs, séances et recommandations de progression ajoutés au code.
 - Phase 9 : quotas IA, validations, en-têtes de sécurité, tests unitaires et pipeline CI ajoutés au code. L'audit externe, les contrôles de production et la finalisation RGPD restent à faire.
-- À faire : configuration réelle, import de documents, audit de sécurité indépendant et déploiement.
+- Phase 10 : configuration Vercel, endpoint de santé, workflow de déploiement conditionnel et guide de mise en production ajoutés au dépôt. La création du projet Vercel, les secrets, le domaine, la configuration Supabase de production et la validation finale restent à effectuer.
+- À faire : import de documents, audit de sécurité indépendant, finalisation RGPD et ouverture publique.
 
 Les phases ne sont pas considérées comme validées en production tant que les tests, la configuration externe et les vérifications de sécurité ne sont pas terminés.
