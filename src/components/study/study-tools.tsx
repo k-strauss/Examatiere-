@@ -9,6 +9,7 @@ type Question = { question: string; options: string[]; answer: number; explanati
 type Card = { front: string; back: string };
 type QuizData = { title: string; questions: Question[]; subjectId: string | null };
 type FlashcardData = { title: string; cards: Card[] };
+type Subject = { id: string; name: string };
 
 const tools: { id: Tool; title: string; description: string; icon: typeof FileText }[] = [
   { id: "sheet", title: "Fiche de révision", description: "Transforme un sujet ou un cours en fiche structurée.", icon: FileText },
@@ -18,11 +19,12 @@ const tools: { id: Tool; title: string; description: string; icon: typeof FileTe
   { id: "flashcards", title: "Flashcards", description: "Mémorise les notions avec des cartes question-réponse.", icon: Layers3 },
 ];
 
-export function StudyTools() {
+export function StudyTools({ subjects }: { subjects: Subject[] }) {
   const [tool, setTool] = useState<Tool>("sheet");
   const [topic, setTopic] = useState("");
   const [level, setLevel] = useState("");
   const [source, setSource] = useState("");
+  const [subjectId, setSubjectId] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [sheet, setSheet] = useState<{ title: string; content: string } | null>(null);
@@ -49,7 +51,7 @@ export function StudyTools() {
       const response = await fetch("/api/study-tools", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode: tool, topic, level, source }),
+        body: JSON.stringify({ mode: tool, topic, level, source, subjectId: subjectId || null }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "La génération a échoué.");
@@ -110,6 +112,7 @@ export function StudyTools() {
         <form onSubmit={generate} className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
           <div><h2 className="text-lg font-extrabold text-slate-900">Préparer mon support</h2><p className="mt-1 text-xs leading-5 text-slate-500">Précise le sujet pour obtenir un contenu plus pertinent.</p></div>
           <div><label htmlFor="study-topic" className="mb-1.5 block text-xs font-bold text-slate-700">Sujet à travailler</label><input id="study-topic" required maxLength={160} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Ex. : Les fractions, la photosynthèse…" className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /></div>
+          <div><label htmlFor="study-subject" className="mb-1.5 block text-xs font-bold text-slate-700">Matière (facultatif)</label><select id="study-subject" value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-blue-400"><option value="">Choisir une matière</option>{subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.name}</option>)}</select></div>
           <div><label htmlFor="study-level" className="mb-1.5 block text-xs font-bold text-slate-700">Mon niveau (facultatif)</label><input id="study-level" maxLength={80} value={level} onChange={(e) => setLevel(e.target.value)} placeholder="Ex. : 3e, Terminale, Première année…" className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /></div>
           <div><label htmlFor="study-source" className="mb-1.5 block text-xs font-bold text-slate-700">Mon cours ou mes notes (facultatif)</label><textarea id="study-source" rows={5} maxLength={12000} value={source} onChange={(e) => setSource(e.target.value)} placeholder={tool === "exercise" ? "Colle ici l’énoncé complet de ton exercice…" : "Colle ici tes notes pour personnaliser le support…"} className="w-full resize-y rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /><p className="mt-1 text-right text-[10px] text-slate-400">{source.length}/12000 caractères</p></div>
           <button type="submit" disabled={!topic.trim() || loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300">{loading ? <><LoaderCircle size={17} className="animate-spin" /> Création en cours…</> : <><Sparkles size={17} /> Générer avec l’IA</>}</button>
