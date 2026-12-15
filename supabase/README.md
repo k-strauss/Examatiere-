@@ -22,7 +22,7 @@ Dans Supabase, ouvre **SQL Editor → New query**. Copie tout le fichier `supaba
 
 Il crée les profils, matières, cours, conversations, messages, fiches de révision et résultats de quiz. Les tables privées activent Row Level Security et chaque politique limite l'accès aux données du compte connecté. Le profil est créé automatiquement lors de l'inscription.
 
-Pour les fonctionnalités de progression, exécute ensuite le fichier `supabase/migrations/202612150002_personalization_progress.sql`. Il ajoute les objectifs et les séances de révision avec leurs propres politiques RLS. Exécute cette migration une seule fois après la migration initiale.
+Pour les fonctionnalités de progression, exécute ensuite le fichier `supabase/migrations/202612150002_personalization_progress.sql`. Il ajoute les objectifs et les séances de révision avec leurs propres politiques RLS.\n\nEnfin, exécute `supabase/migrations/202612150003_security_ai_quotas.sql` pour ajouter le quota IA par compte (8 appels par minute et 100 par jour). Cette migration doit être appliquée une seule fois après les deux premières. Consulte [SECURITY.md](SECURITY.md) pour la checklist avant mise en production.
 
 ## 4. Autoriser les confirmations e-mail
 Dans **Authentication → URL Configuration** :
