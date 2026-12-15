@@ -19,10 +19,10 @@ const tools: { id: Tool; title: string; description: string; icon: typeof FileTe
   { id: "flashcards", title: "Flashcards", description: "Mémorise les notions avec des cartes question-réponse.", icon: Layers3 },
 ];
 
-export function StudyTools({ subjects }: { subjects: Subject[] }) {
+export function StudyTools({ subjects, initialLevel }: { subjects: Subject[]; initialLevel: string }) {
   const [tool, setTool] = useState<Tool>("sheet");
   const [topic, setTopic] = useState("");
-  const [level, setLevel] = useState("");
+  const [level, setLevel] = useState(initialLevel);
   const [source, setSource] = useState("");
   const [subjectId, setSubjectId] = useState("");
   const [loading, setLoading] = useState(false);
