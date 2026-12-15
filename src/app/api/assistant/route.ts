@@ -42,7 +42,11 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.AI_PROVIDER_API_KEY;
   if (!apiKey) return jsonError("L’assistant IA n’est pas encore configuré. Ajoute la clé du fournisseur IA dans les variables d’environnement du serveur.", 503);
-\n  const quota = await checkAiQuota(user.id);\n  if (quota === "limited") return NextResponse.json({ error: "Tu as atteint la limite temporaire de demandes IA. Réessaie dans une minute." }, { status: 429, headers: { "Retry-After": "60" } });\n  if (quota === "unavailable") return jsonError("La vérification de sécurité est indisponible. Réessaie plus tard.", 503);\n
+
+  const quota = await checkAiQuota(user.id);
+  if (quota === "limited") return NextResponse.json({ error: "Tu as atteint la limite temporaire de demandes IA. Réessaie dans une minute." }, { status: 429, headers: { "Retry-After": "60" } });
+  if (quota === "unavailable") return jsonError("La vérification de sécurité est indisponible. Réessaie plus tard.", 503);
+
   let activeConversationId = conversationId;
   if (activeConversationId) {
     const { data: conversation, error } = await supabase
