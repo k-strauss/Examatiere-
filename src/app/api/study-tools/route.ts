@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-type Mode = "sheet" | "quiz" | "flashcards";
+type Mode = "sheet" | "exercise" | "quiz" | "exam" | "flashcards";
 const MAX_TOPIC = 160;
 const MAX_SOURCE = 12_000;
 
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
   }
 
   const mode = body.mode as Mode;
-  if (!["sheet", "quiz", "flashcards"].includes(mode)) return fail("Outil non reconnu.", 400);
+  if (!["sheet", "exercise", "quiz", "exam", "flashcards"].includes(mode)) return fail("Outil non reconnu.", 400);
   const topic = typeof body.topic === "string" ? body.topic.trim() : "";
   const level = typeof body.level === "string" ? body.level.trim().slice(0, 80) : "Non précisé";
   const source = typeof body.source === "string" ? body.source.trim().slice(0, MAX_SOURCE) : "";
@@ -69,7 +69,9 @@ export async function POST(request: Request) {
 
   const prompts: Record<Mode, string> = {
     sheet: `Crée une fiche de révision claire, structurée et exacte sur le sujet demandé pour le niveau indiqué. Utilise des titres, définitions, points essentiels, exemples et un mini-récapitulatif. Réponds en français en texte Markdown. N'invente pas de programme officiel. Si un cours source est fourni, base-toi dessus et signale les éventuelles limites. Sujet : ${topic}. Niveau : ${level}. Cours fourni : ${source || "Aucun"}`,
+    exercise: `Résous et corrige l’exercice fourni en français et au niveau indiqué. Présente ce que l’on cherche, les notions utiles, le raisonnement détaillé étape par étape, la réponse finale et une vérification. Si l’énoncé est absent ou incomplet, demande les informations manquantes au lieu d’inventer. Sujet : ${topic}. Niveau : ${level}. Énoncé / données : ${source || "Aucun énoncé fourni"}`,
     quiz: `Crée exactement 8 questions à choix multiples sur le sujet. Réponds UNIQUEMENT avec un objet JSON valide de la forme {"title":"...","questions":[{"question":"...","options":["...","...","...","..."],"answer":0,"explanation":"..."}]}. answer est l'index de la bonne réponse entre 0 et 3. Chaque question a exactement 4 options et une seule bonne réponse. Niveau : ${level}. Sujet : ${topic}. Cours fourni : ${source || "Aucun"}. N'ajoute aucun texte autour du JSON.`,
+    exam: `Prépare un examen blanc de 20 questions à choix multiples couvrant plusieurs notions du sujet, avec difficulté progressive. Réponds UNIQUEMENT avec un objet JSON valide de la forme {"title":"...","questions":[{"question":"...","options":["...","...","...","..."],"answer":0,"explanation":"..."}]}. answer est l’index de la bonne réponse entre 0 et 3. Chaque question a exactement 4 options et une seule bonne réponse. Niveau : ${level}. Sujet : ${topic}. Cours fourni : ${source || "Aucun"}. N’ajoute aucun texte autour du JSON.`,
     flashcards: `Crée 10 cartes de mémorisation utiles sur ce sujet. Réponds UNIQUEMENT avec un objet JSON valide de la forme {"title":"...","cards":[{"front":"Question ou notion","back":"Réponse courte et exacte"}]}. Niveau : ${level}. Sujet : ${topic}. Cours fourni : ${source || "Aucun"}. N'ajoute aucun texte autour du JSON.`,
   };
 
@@ -98,8 +100,8 @@ export async function POST(request: Request) {
     const generated = result?.choices?.[0]?.message?.content;
     if (typeof generated !== "string" || !generated.trim()) return fail("La génération n’a pas renvoyé de contenu.", 502);
 
-    if (mode === "sheet") {
-      const title = topic.slice(0, 200);
+    if (mode === "sheet" || mode === "exercise") {
+      const title = (mode === "exercise" ? "Correction — " : "") + topic.slice(0, 200);
       const { data: saved, error } = await supabase.from("revision_sheets").insert({
         user_id: user.id, subject_id: subjectId, title, content: generated.trim().slice(0, 30_000),
       }).select("id").single();
@@ -108,9 +110,10 @@ export async function POST(request: Request) {
     }
 
     const parsed = extractJson(generated) as Record<string, unknown>;
-    if (mode === "quiz") {
+    if (mode === "quiz" || mode === "exam") {
       const questions = parsed.questions;
-      if (!Array.isArray(questions) || questions.length !== 8 || !questions.every((q) =>
+      const expectedQuestions = mode === "exam" ? 20 : 8;
+      if (!Array.isArray(questions) || questions.length !== expectedQuestions || !questions.every((q) =>
         q && typeof q === "object" &&
         typeof (q as Record<string, unknown>).question === "string" &&
         Array.isArray((q as Record<string, unknown>).options) &&
